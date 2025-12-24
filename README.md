@@ -6,7 +6,7 @@
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-green.svg)](https://modelcontextprotocol.io)
 
-**Give your AI assistants a universal memory across all chat platforms**
+**Give your AI assistants universal memory across all chat platforms**
 
 [Installation](#installation) • [Features](#features) • [Documentation](#documentation) • [Self-Hosting](#self-hosting)
 
@@ -22,7 +22,7 @@ Think Forge MCP Server connects [MCP-compatible AI assistants](https://modelcont
 - 🧠 **Recall** context from past discussions on any topic
 - 🏷️ **Tag** and organize conversations across platforms
 - 📁 **Manage** folders and projects from conversational commands
-- 💡 **Analyze** patterns in your AI usage (Premium)
+- 💡 **Analyze** patterns and generate insights from your AI usage
 
 ### How It Works
 ```
@@ -45,41 +45,53 @@ Think Forge MCP Server connects [MCP-compatible AI assistants](https://modelcont
 
 ---
 
+## Premium Feature
+
+**This MCP server requires a [Think Forge Premium](https://www.thinkforge.app/pricing) subscription** ($9/month with 14-day free trial).
+
+The free version of Think Forge Chat includes **Q&A navigation** in the browser. All other features—including MCP access, tagging, folders, search, and cloud sync—require a subscription.
+
+### Why Premium?
+
+MCP features include:
+- Cloud infrastructure for search and organization
+- AI-powered conversation analysis
+- Cross-device sync via Supabase
+- Pattern detection and insights
+- Ongoing development and support
+
+### Free Alternative: Self-Hosting
+
+Don't want a subscription? This code is **MIT licensed**—you can fork it and build your own backend. See the [Self-Hosting Guide](#self-hosting) below.
+
+---
+
 ## Features
 
-### 🆓 Free Features
+All features require Think Forge Premium subscription:
 
-**Search & Discovery**
+### Search & Discovery
 - Search conversations across all 10 supported platforms
 - Find chats by tags, platform, or date range
 - Recall context about specific topics from past discussions
+- Get recent conversation history
 
-**Organization**
+### Organization
 - Tag conversations from AI chat
 - Create and manage folders
 - Organize conversations with natural language commands
+- Build projects to separate work/personal/learning
 
-**Memory**
-- Get summaries of past conversations
-- Retrieve Q&A pairs from specific chats
-- Access recent conversation history
-
-### ✨ Premium Features
-
-*Requires [Think Forge Premium](https://www.thinkforge.app/pricing) subscription ($9/month)*
-
-**AI-Powered Organization**
+### AI-Powered Intelligence
 - Let AI build your folder structure based on conversation analysis
 - Automatically organize conversations by topic, platform, or date
 - Clone project structures with one command
-
-**Advanced Analytics**
 - Detect patterns in your AI conversations
+
+### Analytics
 - Generate insights across platforms
 - Track usage statistics and trends
-
-**Why Premium?**  
-These features use cloud AI infrastructure to analyze your conversations and generate intelligent suggestions. The compute costs make them unsustainable to offer for free. [Self-hosting guide available](#self-hosting) if you prefer to run your own infrastructure.
+- Get summaries and activity reports
 
 ---
 
@@ -108,11 +120,16 @@ Conversations from these platforms are searchable and organizable:
 
 1. **Chrome-based Browser** (Chrome, Edge, Brave, Arc)
 2. **[Think Forge Chat Extension](https://chromewebstore.google.com/detail/think-forge-chat)** (v1.0.2+)
-3. **Python 3.8+**
+3. **Think Forge Premium Subscription** - [Start 14-day free trial](https://www.thinkforge.app/pricing)
+4. **Python 3.8+**
 
 ### Quick Start
 
-**1. Install the MCP Server**
+**1. Sign Up for Think Forge Premium**
+
+Visit [thinkforge.app/pricing](https://www.thinkforge.app/pricing) and start your 14-day free trial.
+
+**2. Install the MCP Server**
 ```bash
 pip install thinkforge-mcp
 ```
@@ -122,14 +139,14 @@ Or with pipx (recommended for isolated environment):
 pipx install thinkforge-mcp
 ```
 
-**2. Register Native Messaging Host**
+**3. Register Native Messaging Host**
 
 The installer automatically registers the native messaging manifest:
 ```bash
 thinkforge-mcp --install
 ```
 
-**3. Configure Your MCP Client**
+**4. Configure Your MCP Client**
 
 For **Claude Desktop**, add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
 ```json
@@ -144,14 +161,15 @@ For **Claude Desktop**, add to `~/Library/Application Support/Claude/claude_desk
 
 For **other MCP clients**, see [their configuration docs](https://modelcontextprotocol.io/clients).
 
-**4. Enable MCP in Extension**
+**5. Enable MCP in Extension**
 
 1. Open Think Forge Chat extension
-2. Go to **Settings → MCP**
-3. Enable "MCP Server Connection"
-4. Verify status shows "Connected ✓"
+2. Sign in with your Premium account
+3. Go to **Settings → MCP**
+4. Enable "MCP Server Connection"
+5. Verify status shows "Connected ✓"
 
-**5. Test the Connection**
+**6. Test the Connection**
 
 In Claude Desktop (or your MCP client):
 ```
@@ -170,25 +188,32 @@ Claude: ✓ Connected! I found 42 conversations across 5 platforms.
 - **`get_conversation`** - Get full details of specific conversation
 - **`get_recent_conversations`** - Retrieve recent chats with optional filters
 - **`recall_context`** - Get context about a topic from past discussions
+- **`find_by_tag`** - Find conversations with specific tags
 
 ### Organization
 
 - **`add_tag`** / **`remove_tag`** - Tag management
-- **`create_folder`** / **`move_to_folder`** - Folder operations
+- **`bulk_tag_conversations`** - Tag multiple conversations at once
+- **`create_folder`** / **`rename_folder`** - Folder operations
+- **`move_to_folder`** - Organize conversations into folders
 - **`list_projects`** / **`switch_project`** - Project management
+- **`create_project`** - Create new project
+
+### AI-Powered Features
+
+- **`build_folder_structure`** - AI generates organized folder hierarchy
+- **`auto_organize`** - Automatically sort conversations by topic/platform/date
+- **`analyze_patterns`** - Detect trends and patterns in conversations
+- **`clone_project`** - Duplicate project structure
+- **`suggest_folder_structure`** - Get AI suggestions for organization
 
 ### Memory & Analytics
 
 - **`get_conversation_summary`** - High-level conversation overview
 - **`get_activity_summary`** - Usage statistics over time
 - **`get_all_tags`** - List all tags with usage counts
-
-### Premium Tools 🔒
-
-- **`build_folder_structure`** - AI generates organized folder hierarchy
-- **`auto_organize`** - Automatically sort conversations by topic/platform/date
-- **`analyze_patterns`** - Detect trends and patterns in conversations
-- **`clone_project`** - Duplicate project structure
+- **`get_stats`** - Platform usage and conversation statistics
+- **`get_platform_breakdown`** - See which AI platforms you use most
 
 See [full tool reference](docs/tools-reference.md) for detailed parameters and examples.
 
@@ -221,7 +246,7 @@ AI uses: search_conversations(tags=["python"], dateRange=thisWeek)
 AI: ✓ Tagged 7 Python conversations with "learning"
 ```
 
-### AI-Powered Structure (Premium)
+### AI-Powered Structure
 ```
 User: I just started a new project for learning web development. 
       Can you organize my conversations into a good folder structure?
@@ -235,6 +260,19 @@ AI uses: build_folder_structure(project="Web Dev Learning",
          ])
 
 AI: ✓ Created 4 folders and organized 23 conversations
+```
+
+### Pattern Analysis
+```
+User: What patterns do you notice in my AI usage?
+
+AI uses: analyze_patterns(dateRange=last30Days)
+
+AI: Over the past month, I notice:
+- 60% of conversations are about Python and web development
+- You tend to use ChatGPT for code generation, Claude for reviews
+- Most active on Tuesday and Thursday evenings
+- Common topics: async programming, database optimization, deployment
 ```
 
 ---
@@ -263,9 +301,23 @@ export THINKFORGE_CHROME_PROFILE="Profile 1"
 
 ## Self-Hosting
 
-Want to run premium features without a subscription? You can fork this repo and implement your own backend.
+Want to use MCP features without a subscription? You can fork this repo and build your own backend infrastructure.
 
-### Replacing Premium Features
+### What You'll Need to Build
+
+**1. Authentication System**
+- Replace Think Forge subscription validation
+- Implement your own user authentication
+
+**2. Storage Backend**
+- Replace Supabase sync with your own database
+- Or use local-only storage (no sync)
+
+**3. AI Features (Optional)**
+- Implement AI-powered organization using OpenAI, Anthropic, or local LLMs
+- Or skip AI features and use manual organization only
+
+### Getting Started with Self-Hosting
 
 **1. Fork the repository**
 ```bash
@@ -273,51 +325,65 @@ git clone https://github.com/yourusername/thinkforge-mcp.git
 cd thinkforge-mcp
 ```
 
-**2. Implement your own organization logic**
+**2. Remove subscription validation**
+```python
+# src/thinkforge_mcp/server.py
+
+# Comment out or remove
+# @server.on_initialize()
+# async def validate_subscription():
+#     ...
+
+# All tools are now accessible without subscription
+```
+
+**3. Implement your own features**
 ```python
 # src/thinkforge_mcp/custom_backend.py
 
 async def build_folder_structure(project_id: str, conversations: list) -> dict:
     """
-    Your implementation using OpenAI, Anthropic, or any AI API
-    No Think Forge backend required
+    Your implementation using any AI API or algorithm
     """
-    # Use your preferred AI API
+    # Example: Use OpenAI
     response = await openai_client.chat.completions.create(
         model="gpt-4",
         messages=[{
             "role": "system",
             "content": "Analyze these conversations and suggest folders..."
+        }, {
+            "role": "user", 
+            "content": json.dumps(conversations)
         }]
     )
     
-    # Return structured folder hierarchy
     return parse_folder_structure(response)
 ```
 
-**3. Update tool registration**
-```python
-# src/thinkforge_mcp/tools/organization.py
+**4. Fork the extension (optional)**
 
-from custom_backend import build_folder_structure as custom_build
+If you want to modify the extension behavior:
+```bash
+git clone https://github.com/yourusername/think-forge-extension.git
+cd think-forge-extension
 
-@server.tool()
-async def build_folder_structure(project_id: str, folders: list):
-    # Use your implementation instead of Think Forge API
-    return await custom_build(project_id, folders)
+# Remove subscription checks in background/mcpHandlers.js
+# Load unpacked extension in Chrome developer mode
 ```
 
-**4. Install your fork**
+**5. Install your fork**
 ```bash
 pip install -e .
+thinkforge-mcp --install
 ```
 
 See [docs/self-hosting.md](docs/self-hosting.md) for complete guide including:
-- Alternative AI backends (OpenAI, local LLMs, etc.)
-- Custom organization strategies
-- Removing subscription validation
+- Removing all subscription checks
+- Alternative storage backends (PostgreSQL, SQLite, MongoDB)
+- Custom AI implementations (OpenAI, local LLMs, Ollama)
+- Extension modification guide
 
-We welcome pull requests for alternative backend implementations!
+**We welcome pull requests for alternative backend implementations!**
 
 ---
 
@@ -326,7 +392,7 @@ We welcome pull requests for alternative backend implementations!
 - **[Installation Guide](docs/installation.md)** - Detailed setup instructions
 - **[Tool Reference](docs/tools-reference.md)** - Complete API documentation
 - **[Architecture](docs/architecture.md)** - How it works under the hood
-- **[Self-Hosting Guide](docs/self-hosting.md)** - Run your own infrastructure
+- **[Self-Hosting Guide](docs/self-hosting.md)** - Build your own backend
 - **[Troubleshooting](docs/troubleshooting.md)** - Common issues and solutions
 
 ---
@@ -336,7 +402,7 @@ We welcome pull requests for alternative backend implementations!
 We welcome contributions! Areas where we'd love help:
 
 - 🔧 **New Tools** - Add capabilities for different use cases
-- 🌐 **Alternative Backends** - Implement self-hosted AI organization
+- 🌐 **Alternative Backends** - Implement self-hosted infrastructure
 - 📝 **Documentation** - Improve guides and examples
 - 🐛 **Bug Fixes** - Fix issues and improve reliability
 - 🧪 **Tests** - Expand test coverage
@@ -368,7 +434,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 └────────────────────┬────────────────────────────────────┘
                      │
                      ├─ Chrome Local Storage (offline-first)
-                     └─ Supabase (optional cloud sync)
+                     └─ Supabase (cloud sync - Premium only)
 ```
 
 See [docs/architecture.md](docs/architecture.md) for detailed technical overview.
@@ -382,17 +448,25 @@ See [docs/architecture.md](docs/architecture.md) for detailed technical overview
 **"MCP Server not connecting"**
 
 1. Verify extension is installed and enabled
-2. Check MCP is enabled in extension settings
-3. Ensure native messaging host is registered:
+2. Ensure you're signed into Think Forge Premium account
+3. Check MCP is enabled in extension settings (Settings → MCP)
+4. Ensure native messaging host is registered:
 ```bash
    thinkforge-mcp --verify
 ```
-4. Restart browser after installation
+5. Restart browser after installation
+
+**"Subscription Required" errors**
+
+- Ensure you have an active Think Forge Premium subscription
+- Check subscription status in extension (Settings → Account)
+- Try signing out and back in
+- Start a free trial at [thinkforge.app/pricing](https://www.thinkforge.app/pricing)
 
 **"Permission Denied" errors**
 
 - Check extension MCP permissions in Settings → MCP
-- Ensure operation is enabled (e.g., folder creation)
+- Ensure operation is enabled (e.g., folder creation, tag management)
 
 **Version Mismatch**
 
@@ -405,18 +479,20 @@ See [full troubleshooting guide](docs/troubleshooting.md) for more issues and so
 
 ## Business Model
 
-This MCP server is **MIT licensed open source**. We make money by:
+This MCP server is **MIT licensed open source**. We charge for:
 
-1. **Think Forge Premium** - Subscription for cloud-powered AI features
-2. **Cloud Infrastructure** - Hosting AI analysis and cross-device sync
+1. **Think Forge Premium Subscription** - Access to MCP features, tagging, folders, search, and cloud sync
+2. **Cloud Infrastructure** - Supabase database, AI processing, cross-device sync
 
-You can self-host everything if you prefer. We welcome forks and alternative implementations.
+The code is free and open source. You pay for the hosted service and infrastructure.
 
 **Why This Model?**
-- Keeps basic features free forever
+- Keeps the code open for inspection and modification
 - Funds continued development
-- Supports expensive AI compute for premium features
-- Aligns incentives: we improve product, you get better features
+- Supports cloud infrastructure costs
+- Gives you the freedom to self-host if you prefer
+
+**Free tier (no MCP)**: Browser navigation in the Think Forge extension remains free forever.
 
 ---
 
@@ -426,16 +502,18 @@ You can self-host everything if you prefer. We welcome forks and alternative imp
 - [ ] Enhanced pattern detection
 - [ ] Conversation similarity matching
 - [ ] Export/import project snapshots
+- [ ] Template system integration
 
 **v1.2** (Q2 2025)
-- [ ] Persona integration
-- [ ] Template system access
-- [ ] Bulk operations
+- [ ] Persona integration for conversation context
+- [ ] Advanced search operators
+- [ ] Bulk operations UI
 
 **v2.0** (Q3 2025)
 - [ ] Plugin architecture for custom tools
 - [ ] Real-time sync notifications
 - [ ] Advanced analytics dashboard
+- [ ] Team collaboration features
 
 See [full roadmap](https://github.com/yourusername/thinkforge-mcp/issues) in GitHub Issues.
 
@@ -443,17 +521,23 @@ See [full roadmap](https://github.com/yourusername/thinkforge-mcp/issues) in Git
 
 ## FAQ
 
-**Q: Do I need a Think Forge account?**  
-A: No - basic features work without an account. Premium features require subscription.
+**Q: Do I need a Think Forge Premium subscription?**  
+A: Yes, for MCP features. The free extension only includes Q&A navigation in the browser.
+
+**Q: Is there a free trial?**  
+A: Yes! 14 days free at [thinkforge.app/pricing](https://www.thinkforge.app/pricing)
 
 **Q: Is my data sent to Think Forge servers?**  
-A: Only if you enable cloud sync in the extension. MCP server runs entirely locally.
+A: Only if you enable cloud sync. MCP server runs entirely locally on your machine.
+
+**Q: Can I use this without paying?**  
+A: Yes, by forking the code and building your own backend. See [Self-Hosting Guide](#self-hosting).
 
 **Q: Can I use this with GitHub Copilot / ChatGPT plugins?**  
 A: No - this requires MCP protocol support (Claude Desktop, Cline, Continue, etc.)
 
-**Q: What happens if I uninstall the extension?**  
-A: MCP server will show connection errors. No data is lost - reinstall extension to reconnect.
+**Q: What happens if my subscription expires?**  
+A: MCP access stops, but your data remains in Chrome storage. Re-subscribe to regain access.
 
 **Q: Can I contribute new tools?**  
 A: Yes! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
@@ -464,13 +548,25 @@ A: Yes! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 MIT License - see [LICENSE](LICENSE) file for details.
 
-Think Forge cloud service is a commercial offering. Self-hosting this code is free under MIT license.
+**What this means:**
+- ✅ You can read, modify, and redistribute this code
+- ✅ You can fork it and remove subscription checks
+- ✅ You can build commercial products with it
+- ✅ No warranty or liability from us
+
+Think Forge Premium is a commercial service. The subscription fee is for:
+- Cloud infrastructure (Supabase, AI processing)
+- Ongoing development and support
+- Cross-device sync
+
+Self-hosting the code is completely free under MIT license.
 
 ---
 
 ## Links
 
 - **Website**: [thinkforge.app](https://www.thinkforge.app)
+- **Pricing**: [thinkforge.app/pricing](https://www.thinkforge.app/pricing)
 - **Extension**: [Chrome Web Store](https://chromewebstore.google.com/detail/think-forge-chat)
 - **Documentation**: [docs.thinkforge.app](https://docs.thinkforge.app)
 - **Support**: support@thinkforge.app
@@ -482,6 +578,6 @@ Think Forge cloud service is a commercial offering. Self-hosting this code is fr
 
 **Built with ❤️ for the AI community**
 
-[⭐ Star this repo](https://github.com/yourusername/thinkforge-mcp) if you find it useful!
+[⭐ Star this repo](https://github.com/yourusername/thinkforge-mcp) • [Start Free Trial](https://www.thinkforge.app/pricing)
 
 </div>
